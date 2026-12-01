@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Szymon Kołodziejczyk, Roblox Developer</title>
+<meta name="description" content="Roblox gameplay and backend programmer: client-server architecture, progression, combat, AI and optimisation. 13.8M+ visits on shipped games, plus Wobblebuds: Army Clash.">
+<meta name="theme-color" content="#1F63E0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Szymon Kołodziejczyk">
+<meta property="og:title" content="Szymon Kołodziejczyk, Roblox Developer">
+<meta property="og:description" content="Roblox gameplay and backend programmer: client-server architecture, progression, combat, AI and optimisation. 13.8M+ visits on shipped games, plus Wobblebuds: Army Clash.">
+<meta property="og:url" content="https://szymonkolodziejczyk.github.io/Rofolio/">
+<meta property="og:image" content="https://szymonkolodziejczyk.github.io/Rofolio/media/wb-march.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; }
+img, video { max-width: 100%; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<style>
+/* Layout: one 1120px column. Hero = pitch beside the trailer on a faint baseplate grid; then the Wobblebuds case study (pillars + Explorer panel), shipped games, R&D, working together. */
+:root {
+  --bg: #F1F3F6;
+  --surface: #FFFFFF;
+  --ink: #111720;
+  --muted: #566170;
+  --line: #D9DEE6;
+  --accent: #1F63E0;
+  --accent-ink: #FFFFFF;
+  --grid: rgba(31, 99, 224, 0.075);
+  --screen: #0B0F15;
+  --ico-service: #8A929E;
+  --ico-folder: #B98A12;
+  --ico-module: #7A54D6;
+  --ico-script: #2F7FE0;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E131A; --surface: #161D27; --ink: #E6ECF4; --muted: #98A4B4; --line: #263142;
+    --accent: #6AA2FF; --accent-ink: #0A1220; --grid: rgba(106, 162, 255, 0.07); --screen: #05080C;
+    --ico-service: #8F99A8; --ico-folder: #E0B43C; --ico-module: #A88EF2; --ico-script: #5EA2F5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E131A; --surface: #161D27; --ink: #E6ECF4; --muted: #98A4B4; --line: #263142;
+  --accent: #6AA2FF; --accent-ink: #0A1220; --grid: rgba(106, 162, 255, 0.07); --screen: #05080C;
+  --ico-service: #8F99A8; --ico-folder: #E0B43C; --ico-module: #A88EF2; --ico-script: #5EA2F5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; color: var(--ink); }
+p { margin: 0; }
+ul { margin: 0; padding: 0; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mono { font-family: var(--font-mono); }
+
+/* Hero */
+.hero {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 20px;
+}
+.mark { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.95rem; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  padding-block: 28px 64px;
+}
+@media (min-width: 920px) {
+  .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 48px; }
+}
+.pitch { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.pitch h1 {
+  font-weight: 800;
+  font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 46ch; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 4px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.stats div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stats dt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.95rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.stats dd { margin: 0; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--muted); }
+
+.player { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.player video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--screen);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.player figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 0.82rem; color: var(--muted); }
+
+/* Sections */
+section { border-bottom: 1px solid var(--line); }
+section > .wrap { padding-block: 72px; display: flex; flex-direction: column; gap: 32px; }
+.head { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.head h2 { font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); line-height: 1.08; letter-spacing: -0.02em; }
+.head p { color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.meta span { white-space: nowrap; }
+
+/* Case study */
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+@media (min-width: 920px) { .case { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 48px; } }
+.pillars { display: flex; flex-direction: column; }
+.pillar { display: flex; flex-direction: column; gap: 8px; padding-block: 20px; border-top: 1px solid var(--line); }
+.pillar:first-child { border-top: 0; padding-top: 0; }
+.pillar h3 { font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
+.pillar p { max-width: 62ch; }
+.metric {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.explorer {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+}
+.explorer-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tree { list-style: none; padding: 10px 6px 12px; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.85; overflow-x: auto; }
+.tree li { display: flex; align-items: center; gap: 8px; white-space: nowrap; padding-left: calc(var(--d, 0) * 18px + 8px); }
+.tree .ico { flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--ico-module); }
+.tree .svc .ico { background: var(--ico-service); border-radius: 50%; }
+.tree .fld .ico { background: var(--ico-folder); }
+.tree .scr .ico { background: var(--ico-script); }
+.tree .svc, .tree .fld { color: var(--muted); }
+.tree .note { color: var(--muted); font-size: 0.74rem; }
+.explorer-foot { padding: 10px 14px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 920px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.gallery figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gallery img { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--screen); }
+.gallery figcaption { font-size: 0.8rem; color: var(--muted); }
+
+/* Games */
+.games { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 680px) and (max-width: 919px) { .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 920px) { .games { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.game {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+.game img { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--screen); border-bottom: 1px solid var(--line); }
+.game-body { display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 20px; flex: 1; }
+.game h3 { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+.role { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.numbers { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
+.numbers div { display: flex; align-items: baseline; gap: 6px; }
+.numbers dt { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.numbers dd { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.did { display: flex; flex-direction: column; gap: 6px; padding-left: 18px; font-size: 0.95rem; }
+.did li::marker { color: var(--muted); }
+.formula {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.small { font-size: 0.85rem; color: var(--muted); }
+.game .open { margin-top: auto; font-weight: 600; font-size: 0.92rem; }
+
+.also { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 680px) { .also { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.also article { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--line); min-width: 0; }
+.also h3 { font-weight: 600; font-size: 1.1rem; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+/* R&D */
+.rnd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 920px) { .rnd { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 48px; } }
+.rnd-text { display: flex; flex-direction: column; gap: 16px; max-width: 64ch; }
+.big {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.big strong { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 2rem + 2.4vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.big span { color: var(--muted); font-size: 0.92rem; }
+.techniques { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* Working together */
+.ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 760px) { .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ways article { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ways h3 { font-weight: 600; font-size: 1.1rem; }
+.ways p { color: var(--muted); }
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.contact h3 { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.01em; }
+.contact p { color: var(--muted); margin-top: 4px; }
+
+.reach { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  max-width: 100%;
+}
+.handle .mono { font-weight: 500; font-size: 0.95rem; user-select: all; }
+.copy {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--muted); }
+.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+footer .wrap { padding-block: 28px 40px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+section:last-of-type { border-bottom: 0; }
+
+@media (max-width: 460px) {
+  .stats dd { font-size: 0.78rem; }
+  .game-body { padding: 16px; }
+  .contact { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="mark" href="#top" id="top">Szymon Kołodziejczyk</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#wobblebuds">Wobblebuds</a>
+        <a href="#games">Games</a>
+        <a href="#rnd">R&amp;D</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div class="pitch">
+        <p class="eyebrow">Roblox developer, Luau, 4+ years</p>
+        <h1>I build the systems Roblox games run on.</h1>
+        <p class="lead">Gameplay and backend programmer for commercial, branded and live games: client-server architecture, progression, combat, AI, DataStores, UI integration and optimisation.</p>
+        <dl class="stats">
+          <div><dt>13.8M+</dt><dd>visits on shipped games I worked on</dd></div>
+          <div><dt>4+ yrs</dt><dd>of professional Roblox development</dd></div>
+          <div><dt>10,000+</dt><dd>moving units in my crowd-simulation stress tests</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="#games">See shipped games</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/szymon-ko%C5%82odziejczyk-89bb95190/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="player" style="margin:0">
+        <video id="trailer" src="media/wobblebuds-trailer.mp4" poster="media/wb-march.jpg" controls muted loop playsinline autoplay preload="metadata" aria-label="Wobblebuds: Army Clash gameplay trailer"></video>
+        <figcaption><span>Wobblebuds: Army Clash, gameplay trailer</span><span class="mono">35 s, no sound</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="wobblebuds">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Featured project</p>
+        <h2>Wobblebuds: Army Clash</h2>
+        <div class="meta"><span>Solo developer at my studio, Burning Heart Games</span><span>Released 29 Nov 2026</span><span>Up to 24 players per server</span></div>
+        <p>Players lead toy armies across giant everyday places, recruit soldiers and clash with other commanders. A busy war puts more than 1,800 soldiers on the map, so most of the engineering went into making big armies cheap to draw, cheap to send and easy to test. <a href="https://www.roblox.com/games/72797944457363/Wobblebuds-Army-Clash" target="_blank" rel="noopener">Play it on Roblox</a></p>
+      </div>
+
+      <div class="case">
+        <div class="pillars">
+          <article class="pillar">
+            <h3>Big armies, drawn cheaply</h3>
+            <p>The server tracks armies as data. Clients draw every soldier from pooled models moved in bulk with BulkMoveTo, and quality tiers decide how often each army updates: your own army and the one you are fighting stay smooth, distant armies update less often. A single effects budget ranks every particle emitter and light by how much it matters.</p>
+            <span class="metric">Lowest tier: soldier drawing 2.65 → 1.29 ms per frame</span>
+          </article>
+          <article class="pillar">
+            <h3>Netcode sized for a full server</h3>
+            <p>Each client reports its camera. The server sends combat within 260 studs on every update, mid-range armies every 0.15 s and far ones every 0.3 s. Messages are packed into positional arrays, unit updates carry only the fields that changed, and hit effects travel over unreliable remotes.</p>
+            <span class="metric">29-army test, ~1,800 soldiers: 96 → 59 KB/s</span>
+          </article>
+          <article class="pillar">
+            <h3>Instant on weak connections</h3>
+            <p>Recruiting soldiers is predicted on the client and confirmed by the server, with a rollback if the server disagrees.</p>
+            <span class="metric">Simulated 3G: pickups show 0.4–0.56 s before confirmation</span>
+          </article>
+          <article class="pillar">
+            <h3>Tools that prove it</h3>
+            <p>A Fight Lab stages battles on demand and a Perf Lab runs timed reports for every quality tier. An 18-minute soak test of repeated battles showed no memory growth. 1,607 of the game's 1,619 scripts run in strict Luau.</p>
+            <span class="metric">Server: 3.0–3.5 ms per heartbeat in a full battle</span>
+          </article>
+        </div>
+
+        <aside class="explorer" aria-label="Selected modules from the Wobblebuds Explorer">
+          <div class="explorer-bar"><span>Explorer</span><span>Wobblebuds</span></div>
+          <ul class="tree">
+            <li class="svc" style="--d:0"><span class="ico"></span>ReplicatedStorage</li>
+            <li class="fld" style="--d:1"><span class="ico"></span>Shared/Networking</li>
+            <li style="--d:2"><span class="ico"></span>InterestConfig</li>
+            <li style="--d:2"><span class="ico"></span>PayloadCodec</li>
+            <li class="svc" style="--d:0"><span class="ico"></span>ServerStorage</li>
+            <li class="fld" style="--d:1"><span class="ico"></span>Game/Networking</li>
+            <li style="--d:2"><span class="ico"></span>ReplicationInterest</li>
+            <li style="--d:2"><span class="ico"></span>AttributeStreamWriter</li>
+            <li class="fld" style="--d:1"><span class="ico"></span>DevTools</li>
+            <li class="scr" style="--d:2"><span class="ico"></span>PerfLab <span class="note">timed tier reports</span></li>
+            <li class="scr" style="--d:2"><span class="ico"></span>FightLab <span class="note">staged battles</span></li>
+            <li class="svc" style="--d:0"><span class="ico"></span>StarterPlayerScripts</li>
+            <li class="fld" style="--d:1"><span class="ico"></span>GameClient/Units</li>
+            <li style="--d:2"><span class="ico"></span>AdaptiveVisualRuntime</li>
+            <li style="--d:2"><span class="ico"></span>ArmyFocus</li>
+            <li style="--d:2"><span class="ico"></span>EffectBudget</li>
+            <li style="--d:2"><span class="ico"></span>UnitVisualBudgetRules</li>
+            <li class="fld" style="--d:1"><span class="ico"></span>GameClient/Recruitment</li>
+            <li style="--d:2"><span class="ico"></span>RecruitmentPrediction</li>
+          </ul>
+          <div class="explorer-foot">1,619 scripts, 1,607 in --!strict</div>
+        </aside>
+      </div>
+
+      <div class="gallery">
+        <figure><img src="media/wb-clash.jpg" alt="Two toy armies clashing on the Toybox Kingdom playmat" loading="lazy"><figcaption>Clash on Toybox Kingdom</figcaption></figure>
+        <figure><img src="media/wb-style.jpg" alt="A large army wearing a cosmetic skin in Dewdrop Garden" loading="lazy"><figcaption>Army skins, Dewdrop Garden</figcaption></figure>
+        <figure><img src="media/wb-tent.jpg" alt="Blocky toy soldiers around the war table in the main menu tent" loading="lazy"><figcaption>Main menu war table</figcaption></figure>
+        <figure><img src="media/wb-cavern.jpg" alt="Armies fighting with arrows and spells in Crystal Cavern" loading="lazy"><figcaption>Battle in Crystal Cavern</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Shipped games</p>
+        <h2>Games I worked on</h2>
+        <p>Public projects I can show. Visits and favourites come from each game's Roblox page.</p>
+      </div>
+
+      <div class="games">
+        <article class="game">
+          <img src="media/mech.jpg" alt="X5 Mega Mech Tycoon thumbnail: mechs on display platforms" loading="lazy">
+          <div class="game-body">
+            <div>
+              <h3>X5 Mega Mech Tycoon</h3>
+              <p class="role">Gameplay programmer, long-term collaboration</p>
+            </div>
+            <dl class="numbers">
+              <div><dt>11.7M</dt><dd>visits</dd></div>
+              <div><dt>33K</dt><dd>favourites</dd></div>
+            </dl>
+            <ul class="did">
+              <li>Map and player bases</li>
+              <li>Mech weapons, wired into a large control and combat system</li>
+              <li>After launch: new mechs, new mechanics and a King of the Hill mode</li>
+            </ul>
+            <p class="small">One of my first large commercial projects, and one of several games for the same client. No longer maintained by its owner.</p>
+            <a class="open" href="https://www.roblox.com/games/11517449027/X5-Mega-Mech-Tycoon" target="_blank" rel="noopener">Open on Roblox</a>
+          </div>
+        </article>
+
+        <article class="game">
+          <img src="media/wojanek.jpg" alt="Wojanek Prison Run thumbnail" loading="lazy">
+          <div class="game-body">
+            <div>
+              <h3>Wojanek Prison Run</h3>
+              <p class="role">Programmer on a taken-over codebase</p>
+            </div>
+            <dl class="numbers">
+              <div><dt>2.1M</dt><dd>visits</dd></div>
+              <div><dt>369K</dt><dd>favourites</dd></div>
+            </dl>
+            <ul class="did">
+              <li>Rebuilt the guard AI</li>
+              <li>Replaced the character system and improved performance</li>
+              <li>Cleaned up the mechanics and removed malicious scripts left by earlier developers</li>
+            </ul>
+            <p class="small">The goal was a codebase the team could keep building on safely and predictably. We got there.</p>
+            <a class="open" href="https://www.roblox.com/games/131376508771586/Wojanek-Prison-Run" target="_blank" rel="noopener">Open on Roblox</a>
+          </div>
+        </article>
+
+        <article class="game">
+          <img src="media/stairs.jpg" alt="Brainrot Stairs thumbnail: a player running up stairs as a log falls" loading="lazy">
+          <div class="game-body">
+            <div>
+              <h3>Brainrot Stairs</h3>
+              <p class="role">Almost solo, built in about 3 weeks</p>
+            </div>
+            <dl class="numbers">
+              <div><dt>44.8K</dt><dd>visits</dd></div>
+              <div><dt>421</dt><dd>favourites</dd></div>
+            </dl>
+            <p>Obstacles drop onto the player along trajectories solved from the equations of motion, so each obstacle type gets its own flight time and gravity without touching the world's gravity.</p>
+            <p class="formula" aria-label="Launch velocity equals target position minus start position minus half g T squared, all divided by T">v₀ = (p₁ − p₀ − ½ g T²) / T</p>
+            <ul class="did">
+              <li>Launch animations and bounce physics on the stairs</li>
+              <li>All other gameplay systems and UI integration</li>
+            </ul>
+            <p class="small">UI art and models by other artists.</p>
+            <a class="open" href="https://www.roblox.com/games/91382388097609/Brainrot-Stairs" target="_blank" rel="noopener">Open on Roblox</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="also">
+        <article>
+          <span class="tag">No longer public</span>
+          <h3>Monster Fight Simulator</h3>
+          <p>A large part of the backend and the core loop: upgrades, character progression, inventory and pet management, eggs, combat, pet behaviour and animations, all wired into the UI.</p>
+        </article>
+        <article>
+          <span class="tag">Under NDA</span>
+          <h3>Branded projects</h3>
+          <p>Games for clients and teams in the US, Asia and elsewhere. I can't name them, but I'm happy to walk you through the architecture and my part in them.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rnd">
+    <div class="wrap">
+      <div class="rnd">
+        <div class="rnd-text">
+          <p class="eyebrow">R&amp;D</p>
+          <div class="head"><h2>Crowds without Humanoids</h2></div>
+          <p>Thousands of Humanoids with PathfindingService agents get expensive fast. For very large numbers of moving units I built a lighter simulation layer instead, so the update cost spreads over frames and units that don't need full-rate updates get less work.</p>
+          <p>That's how I approach Roblox's limits: find where the cost actually comes from, then design for the case at hand.</p>
+          <p class="small">More experiments on <a href="https://www.linkedin.com/in/szymon-ko%C5%82odziejczyk-89bb95190/" target="_blank" rel="noopener">LinkedIn</a>: multiplayer timing, client-server sync, movement, cameras, AI and Studio tools. Try <a href="https://www.roblox.com/games/81496872714281" target="_blank" rel="noopener">THE TIMER</a> on Roblox.</p>
+        </div>
+        <div class="big">
+          <strong>10,000+</strong>
+          <span>active objects in stress tests, scaling up from a few hundred</span>
+          <ul class="techniques">
+            <li>object pooling</li>
+            <li>BulkMoveTo</li>
+            <li>spatial bins</li>
+            <li>staggered updates</li>
+            <li>simulation budget</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Working together</p>
+        <h2>How I work</h2>
+      </div>
+      <div class="ways">
+        <article>
+          <h3>Direction, not just tasks</h3>
+          <p>I can judge what the platform can do, propose an approach, prototype it quickly and own it until it ships.</p>
+        </article>
+        <article>
+          <h3>Clear and async</h3>
+          <p>I work best with clear written communication, especially for technical decisions and architecture. I'm used to remote teams in the US, Asia and Europe.</p>
+        </article>
+        <article>
+          <h3>What I build</h3>
+          <p>Client-server architecture, progression, combat and AI, DataStores, multiplayer networking, UI integration, profiling and optimisation, live updates.</p>
+        </article>
+      </div>
+      <div class="contact">
+        <div>
+          <h3>Let's talk</h3>
+          <p>Message me on Discord or LinkedIn. Based in Poland (CET), working remotely.</p>
+        </div>
+        <div class="reach">
+          <div class="handle"><span class="tag">Discord</span><span class="mono" id="discord-name">MaxBurnHeart</span><button type="button" class="copy" id="copy-discord">Copy</button></div>
+          <a class="btn" href="https://www.linkedin.com/in/szymon-ko%C5%82odziejczyk-89bb95190/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Visits and favourites as shown on Roblox on 1 Dec 2026. Wobblebuds figures are measurements from Studio test sessions.</div>
+</footer>
+
+<script>
+  (function () {
+    var v = document.getElementById('trailer');
+    if (!v) return;
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        v.removeAttribute('autoplay');
+        v.pause();
+      }
+    } catch (e) {}
+  })();
+  (function () {
+    var b = document.getElementById('copy-discord');
+    var n = document.getElementById('discord-name');
+    if (!b || !n) return;
+    function selectName() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(n);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+      b.textContent = 'Selected';
+    }
+    b.addEventListener('click', function () {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(n.textContent).then(function () {
+            b.textContent = 'Copied';
+            setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+          }, selectName);
+        } else {
+          selectName();
+        }
+      } catch (e) {
+        selectName();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
