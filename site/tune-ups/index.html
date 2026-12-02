@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roblox Game Tune-Ups, Szymon Kołodziejczyk</title>
+<meta name="description" content="Fixed-price tune-ups for Roblox games that already have players: lag, save safety, phone screens, shop and earnings. The first check is free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Szymon Kołodziejczyk">
+<meta property="og:title" content="Roblox game tune-ups at a fixed price">
+<meta property="og:description" content="Lag, save safety, phone screens, shop and earnings. Fixed price, done in days, with before and after numbers. The first check is free.">
+<meta property="og:url" content="https://szymonkolodziejczyk.github.io/Rofolio/tune-ups/">
+<meta property="og:image" content="https://szymonkolodziejczyk.github.io/Rofolio/media/wb-march.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a developer's service offer read by game owners
+   IDEA a workshop price board: fixed jobs, fixed days, fixed prices
+   PICTURE the free check sheet itself, filled in with three example findings
+   COLOUR white ground, sky field #4fb3e8, ink #10223a, orange #ff7a1a for prices and findings
+   TYPE Outfit 600/700 + Inter
+   LAYOUT laptop: sky band with title+figures left, check sheet right; board rows below. phone: title, sheet, figures, board */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--muted:light-dark(#44566b,#a9bccd);--sky:light-dark(#4fb3e8,#16476b);--onsky:light-dark(#0c1d33,#eef7ff);--paper:light-dark(#ffffff,#0f2236);--line:light-dark(#d3e2ee,#25425d);--soft:light-dark(#eef7fd,#0f2a42);--acc:#ff7a1a;--deep:light-dark(#10223a,#06101c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.big{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sky);color:var(--onsky);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,5vw,64px))}
+.hero-grid{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.intro{display:grid;gap:22px}
+.lead{font-size:18px;max-width:34em}
+.who{font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px 22px;border-top:2px solid color-mix(in srgb,var(--onsky) 35%,transparent);padding-top:18px}
+.figs b{display:block;font:700 clamp(28px,3.4vw,36px)/1 Outfit,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;display:block;margin-top:6px}
+.cta{justify-self:start;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px;min-height:44px}
+.cta:hover{background:#000}
+.cta:focus-visible,.copy:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{margin:0;background:var(--paper);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 2px 0 color-mix(in srgb,var(--deep) 25%,transparent);transform:rotate(-1deg);display:grid;gap:16px}
+.shead{display:flex;gap:14px;align-items:center}
+.stamp{border:3px solid var(--acc);color:var(--acc);font:700 18px/1 Outfit,sans-serif;padding:9px 10px;border-radius:8px;transform:rotate(-8deg)}
+.shead strong{display:block;font:600 22px/1.1 Outfit,sans-serif}
+.shead span{font-size:14px;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid var(--line);padding-block:10px}
+.meta dt{font-size:13px;color:var(--muted)}
+.meta dd{margin:0;font-weight:600;white-space:nowrap}
+.finds{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.finds li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.sev{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 Outfit,sans-serif;color:#fff;background:var(--acc)}
+.sev.m{background:color-mix(in srgb,var(--acc) 60%,var(--bg))}
+.sev.l{background:var(--sky);color:var(--onsky)}
+.finds b{display:block;font-weight:600;line-height:1.35}
+.finds small{font-size:13px;color:var(--muted)}
+.vid{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.vid svg{flex:none}
+.note{font-size:13px;color:var(--muted)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:32em}
+.board{border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:14px 32px;padding-block:22px;border-bottom:1px solid var(--line);align-items:start}
+.job p{color:var(--muted);margin-top:8px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.job li::marker{color:var(--acc)}
+.price{text-align:right;white-space:nowrap}
+.price .big{font-size:clamp(30px,3.4vw,38px);font-weight:700;display:block}
+.price span{font-size:14px;color:var(--muted)}
+.extra{margin-top:18px;color:var(--muted)}
+.soft{background:var(--soft)}
+.route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.route::before{content:"";position:absolute;left:11px;right:11px;top:11px;height:4px;background:var(--sky);border-radius:2px}
+.route li{position:relative;padding-top:40px}
+.route li::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--sky)}
+.route li:last-child::before{background:var(--acc);border-color:var(--acc)}
+.route h3{margin-bottom:6px}
+.route p{color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin:0}
+.terms dt{font-weight:600;margin-bottom:4px}
+.terms dd{margin:0;color:var(--muted)}
+.work{display:grid;gap:14px;margin-top:22px}
+.game{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.game .big{font-size:30px;font-weight:700;white-space:nowrap;grid-row:span 2}
+.game span{color:var(--muted);font-size:15px}
+.contact{background:var(--deep);color:#eef4fa}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact p{margin-top:12px;max-width:34em;color:#c9d7e4}
+.handle{background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:18px;display:grid;gap:12px}
+.handle .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.handle small{display:block;color:#a9bccd;font-size:13px}
+.handle strong{font:600 24px/1.1 Outfit,sans-serif;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#10223a;font:600 16px Inter,sans-serif;cursor:pointer}
+.copy:hover{filter:brightness(1.08)}
+.copy:active{transform:translateY(1px)}
+.handle a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.hero-grid,.two,.contact-grid{grid-template-columns:minmax(0,1fr)}.sheet{order:0;transform:none}.job{grid-template-columns:minmax(0,1fr) auto}.job ul{grid-column:1/-1;grid-row:2}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}}
+@media(max-width:600px){.intro{display:contents}.hero-grid{display:flex;flex-direction:column;gap:20px}.hero h1{order:1}.lead{order:2}.sheet{order:3}.figs{order:4}.cta{order:5}.who{order:2}.terms{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(3,auto);justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.sheet,.stamp{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <h1>Roblox game tune-ups at a fixed price</h1>
+      <p class="lead">For games that already have players. Pick one job and I fix it in days, with before and after numbers. The first check is free.</p>
+      <p class="who"><a href="../">Szymon Kołodziejczyk</a>, Roblox developer since 2021</p>
+      <div class="figs">
+        <div><b>11.7M</b><span>visits on X5 Mega Mech Tycoon, which I helped build</span></div>
+        <div><b>2.1M</b><span>visits on Wojanek Prison Run, built for a client</span></div>
+        <div><b>1.9 ms</b><span>server time per frame in my own army game, 10 bot armies fighting</span></div>
+      </div>
+      <a class="cta" href="#contact">Ask for the free check</a>
+    </div>
+
+    <figure class="sheet" aria-label="Example of the free check">
+      <div class="shead">
+        <span class="stamp">Free</span>
+        <div><strong>Free check</strong><span>Example of what you get back</span></div>
+      </div>
+      <dl class="meta">
+        <div><dt>Played on</dt><dd>PC + phone</dd></div>
+        <div><dt>Play time</dt><dd>30 min</dd></div>
+        <div><dt>Sent within</dt><dd>2 days</dd></div>
+      </dl>
+      <ol class="finds">
+        <li><span class="sev">1</span><div><b>On phones the shop's close button sits under the jump button</b><small>Fixed by the phone screen tune-up</small></div></li>
+        <li><span class="sev m">2</span><div><b>Frame rate halves when 20 or more hit effects play at once</b><small>Fixed by the lag tune-up</small></div></li>
+        <li><span class="sev l">3</span><div><b>The starter pack is 4 taps deep, so most new players never see it</b><small>Fixed by the shop and earnings tune-up</small></div></li>
+      </ol>
+      <div class="vid">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--acc)"/><path d="M11 8.5v11l9-5.5z" fill="#fff"/></svg>
+        <span>A short screen recording of each problem</span>
+      </div>
+      <p class="note">These three findings are examples. Your check lists what I find in your game.</p>
+    </figure>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four jobs, each with a fixed price</h2>
+      <p>Prices in US dollars. One job at a time, so each one gets finished. Days are working days from the start date we agree.</p>
+    </div>
+    <div class="board">
+      <article class="job">
+        <div><h3>Lag tune-up</h3><p>For servers that stutter, phones that heat up, or fights that drop frames.</p></div>
+        <ul><li>Profile server and client with the MicroProfiler and script timings</li><li>Fix the 3 biggest costs: loops, remotes, effects, physics or memory leaks</li><li>Before and after numbers on the same test</li></ul>
+        <div class="price"><span class="big">$700</span><span>5 days</span></div>
+      </article>
+      <article class="job">
+        <div><h3>Save safety check</h3><p>For games where players report lost progress, lost purchases or duplicated items.</p></div>
+        <ul><li>Session locking, retries with backoff, safe saving on shutdown</li><li>Purchase receipts that are never lost or paid twice</li><li>Tested on copies of real old saves before anything goes live</li></ul>
+        <div class="price"><span class="big">$800</span><span>5 days</span></div>
+      </article>
+      <article class="job">
+        <div><h3>Phone screen tune-up</h3><p>For games built on PC that feel cramped or broken on phones and tablets.</p></div>
+        <ul><li>Every screen laid out to scale on small phones, tablets and PC</li><li>Touch buttons where thumbs reach, text you can read</li><li>Checked on 6 device sizes in the Device Emulator</li></ul>
+        <div class="price"><span class="big">$900</span><span>7 days</span></div>
+      </article>
+      <article class="job">
+        <div><h3>Shop and earnings tune-up</h3><p>For games with players but few purchases.</p></div>
+        <ul><li>Shop layout, starter pack, VIP and a clear price ladder</li><li>Daily and playtime rewards that bring players back</li><li>Purchase prompts at the right moments, plus analytics events to measure them</li></ul>
+        <div class="price"><span class="big">$1,400</span><span>10 days</span></div>
+      </article>
+    </div>
+    <p class="extra">Need a new system or a whole feature? Tell me what it should do and I'll send a fixed quote.</p>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="route">
+      <li><h3>Free check</h3><p>Send me your game's link. I play it on PC and phone and send 3 problems with a video.</p></li>
+      <li><h3>Pick a job</h3><p>You choose one job from the board. The price and the scope stay fixed.</p></li>
+      <li><h3>Half to start</h3><p>50% up front. I work in a copy of your place or a test branch, never on the live game.</p></li>
+      <li><h3>Proof, then the rest</h3><p>You get the before and after numbers and test it yourself. The other 50% when it goes live.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Work you can check</h2>
+      <div class="work">
+        <div class="game"><span class="big">11.7M</span><strong>X5 Mega Mech Tycoon</strong><span>Tycoon I helped build at a studio</span></div>
+        <div class="game"><span class="big">2.1M</span><strong>Wojanek Prison Run</strong><span>Built for a client</span></div>
+        <div class="game"><span class="big">1,600+</span><strong>Wobblebuds: Army Clash</strong><span>My own game, built solo: strict Luau, armies of up to 200 soldiers each, phone and PC</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <dl class="terms" style="margin-top:22px">
+        <div><dt>Payment</dt><dd>PayPal, Wise or bank transfer in USD or EUR. Robux by group payout at the DevEx rate.</dd></div>
+        <div><dt>Ownership</dt><dd>Everything I write for your game is yours. Tools from my own toolkit stay mine, and you get a permanent licence to use them in your game.</dd></div>
+        <div><dt>Access</dt><dd>Team Create access for the job, removed when we finish. I never need your account, keys or group ownership.</dd></div>
+        <div><dt>Hours</dt><dd>Based in Poland (CET). I reply within a day, in English or Polish.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Get the free check</h2>
+      <p>Send me your game's link on Discord. I reply within a day and send the check within two. No payment and no strings.</p>
+    </div>
+    <div class="handle">
+      <div class="row">
+        <div><small>Discord</small><strong id="dc">MaxBurnHeart</strong></div>
+        <button class="copy" id="copyBtn" type="button">Copy name</button>
+      </div>
+      <div><small>Portfolio</small><a href="../">szymonkolodziejczyk.github.io/Rofolio</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:20px">
+  <div class="wrap">Szymon Kołodziejczyk, independent Roblox developer, Poland. <a href="../">Back to the portfolio</a></div>
+</footer>
+
+<script>
+{
+  const btn = document.getElementById('copyBtn');
+  const name = document.getElementById('dc').textContent;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(name);
+      btn.textContent = 'Copied';
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById('dc'));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press Ctrl+C';
+    }
+    setTimeout(() => { btn.textContent = 'Copy name'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
